@@ -586,11 +586,15 @@ if (empty($carrito)) {
             <?php
             // Mostrar productos relacionados si existen
             $tipo_relacionado = $productos[0]['tipo'] ?? '';
-            $mostrar_relacionados = $productos[0]['productos_relacionados'] ?? 0 > count($productos);
+            $en_carrito_mismo_tipo = count(array_filter(
+                $productos,
+                fn($p) => ($p['tipo'] ?? '') === $tipo_relacionado
+            ));
+            $mostrar_relacionados = ($productos[0]['productos_relacionados'] ?? 0) > $en_carrito_mismo_tipo;
 
             if ($mostrar_relacionados && !empty($tipo_relacionado)):
                 $stmt = $conn->prepare("SELECT * FROM productos WHERE tipo = ? AND id_producto NOT IN ($placeholders) LIMIT 4");
-                $stmt->bind_param("s", $tipo_relacionado);
+                $stmt->bind_param("s" . $types, $tipo_relacionado, ...$ids);
                 $stmt->execute();
                 $relacionados = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
 
