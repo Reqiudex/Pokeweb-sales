@@ -352,7 +352,7 @@ $carrito_count = isset($_SESSION['carrito']) ? array_sum($_SESSION['carrito']) :
         <div class="products-grid">
             <?php foreach ($productos as $producto): ?>
                 <div class="product-card">
-                    <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="product-image">
+                    <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="product-image" loading="lazy" decoding="async">
                     <div class="product-content">
                         <h3 class="product-title"><?= htmlspecialchars($producto['nombre']) ?></h3>
                         <span class="product-type"><?= htmlspecialchars($producto['tipo']) ?></span>

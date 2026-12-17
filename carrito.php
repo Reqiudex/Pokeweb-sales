@@ -512,7 +512,7 @@ if (empty($carrito)) {
                     <form method="post" action="carrito.php">
                         <?php foreach ($productos as $producto): ?>
                             <div class="cart-item">
-                                <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="item-image">
+                                <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="item-image" loading="lazy" decoding="async">
 
                                 <div class="item-details">
                                     <h3 class="item-name"><?= htmlspecialchars($producto['nombre']) ?></h3>
@@ -601,7 +601,7 @@ if (empty($carrito)) {
                         <div class="products-grid">
                             <?php foreach ($relacionados as $producto): ?>
                                 <div class="product-card">
-                                    <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="product-image">
+                                    <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="product-image" loading="lazy" decoding="async">
                                     <div class="product-content">
                                         <h4 class="product-name"><?= htmlspecialchars($producto['nombre']) ?></h4>
                                         <div class="product-price"><?= number_format($producto['precio_unitario'], 2) ?> Bs</div>
