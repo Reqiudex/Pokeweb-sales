@@ -574,7 +574,7 @@ $tipos = $conn->query("SELECT DISTINCT tipo FROM productos ORDER BY tipo");
                             <?= $producto['stock'] ?>
                         </td>
                         <td>
-                            <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="img-thumbnail">
+                            <img src="<?= htmlspecialchars($producto['imagen_url']) ?>" alt="<?= htmlspecialchars($producto['nombre']) ?>" class="img-thumbnail" loading="lazy" decoding="async">
                         </td>
                         <td>
                             <div class="actions">
