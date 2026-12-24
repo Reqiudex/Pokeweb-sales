@@ -8,6 +8,9 @@ session_start();
 <head>
     <meta charset="UTF-8" />
     <title>Crear Cuenta - Tienda Pokémon</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Crear cuenta en la PokéTienda.">
+    <meta name="robots" content="noindex">
     <style>
         body {
             background: #f0f4f8;
